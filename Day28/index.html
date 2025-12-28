@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Jewelry | Timeless Elegance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        h1, h2, .serif { font-family: 'Playfair Display', serif; }
+        .page { display: none; }
+        .page.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease forwards;
+        }
+
+        /* Sidebar custom styling */
+        .filter-link {
+            transition: all 0.2s ease;
+            text-align: left;
+            width: 100%;
+            display: block;
+            padding: 4px 0;
+        }
+        .filter-link:hover { color: #b45309; padding-left: 4px; }
+
+        #mobile-menu {
+        transition: all 0.3s ease-in-out;
+
+       /* Optional: Slide down animation */
+       animation: slideDown 0.3s ease-out;
+     }
+
+       @keyframes slideDown {
+       from { opacity: 0; transform: translateY(-10px); }
+       to { opacity: 1; transform: translateY(0); }
+      }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-900">
+
+    <nav class="bg-white border-b border-stone-200 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+        <h1 onclick="navigateTo('home')" class="text-2xl font-bold tracking-widest uppercase cursor-pointer hover:text-amber-800 transition">
+            Aura
+        </h1>
+
+        <ul class="hidden md:flex gap-8 text-sm uppercase tracking-widest font-semibold">
+            <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+            <li><a href="#" class="nav-link" data-page="shop">Shop</a></li>
+            <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+        </ul>
+
+        <div class="flex items-center gap-6">
+            <button class="relative" data-page="cart">
+                <span>🛒 Cart</span>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-amber-600 text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center">0</span>
+            </button>
+            
+            <button id="menu-toggle" class="md:hidden text-2xl">☰</button>
+        </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 absolute w-full left-0 z-40 shadow-xl">
+        <ul class="flex flex-col p-6 gap-4 text-sm uppercase tracking-widest font-semibold">
+            <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+            <li><a href="#" class="nav-link" data-page="shop">Shop</a></li>
+            <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+    <section id="home" class="page active">
+        <div class="relative h-[80vh] flex items-center justify-center bg-stone-200">
+            <div class="text-center z-10">
+                <h2 class="text-6xl mb-4">Timeless Beauty</h2>
+                <p class="text-lg mb-8 text-stone-600">Handcrafted pieces for your most precious moments.</p>
+                <button onclick="navigateTo('shop')" class="bg-stone-900 text-white px-10 py-4 uppercase text-sm tracking-widest hover:bg-stone-700 transition">Shop Collection</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="page max-w-7xl mx-auto py-16 px-6">
+        <div class="flex flex-col md:flex-row gap-12">
+            
+            <aside class="w-full md:w-64 flex-shrink-0">
+                <div class="sticky top-28 space-y-10">
+                    
+                    <div>
+                        <h3 class="text-xs uppercase tracking-widest font-bold mb-4">Search Atelier</h3>
+                        <div class="relative">
+                            <input type="text" id="search-input" placeholder="e.g. Sapphire" 
+                                   class="w-full bg-transparent border-b border-stone-300 py-2 outline-none focus:border-stone-900 transition">
+                            <button onclick="handleSearch()" class="absolute right-0 top-2">🔍</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs uppercase tracking-widest font-bold mb-4 border-b pb-2">Categories</h3>
+                        <div class="space-y-2 text-stone-500 text-sm">
+                            <button onclick="filterByCategory('jewelry')" class="filter-link">All Collection</button>
+                            <button onclick="filterByCategory('diamond ring')" class="filter-link">Rings</button>
+                            <button onclick="filterByCategory('gold necklace')" class="filter-link">Necklaces</button>
+                            <button onclick="filterByCategory('earrings')" class="filter-link">Earrings</button>
+                            <button onclick="filterByCategory('luxury bracelet')" class="filter-link">Bracelets</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-xs uppercase tracking-widest font-bold mb-4 border-b pb-2">Material</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="filterByCategory('yellow gold jewelry')" class="text-[10px] border border-stone-300 px-3 py-1 hover:bg-stone-900 hover:text-white transition uppercase">Gold</button>
+                            <button onclick="filterByCategory('silver jewelry')" class="text-[10px] border border-stone-300 px-3 py-1 hover:bg-stone-900 hover:text-white transition uppercase">Silver</button>
+                            <button onclick="filterByCategory('rose gold jewelry')" class="text-[10px] border border-stone-300 px-3 py-1 hover:bg-stone-900 hover:text-white transition uppercase">Rose Gold</button>
+                        </div>
+                    </div>
+
+                </div>
+            </aside>
+
+            <div class="flex-grow">
+                <h2 class="text-4xl mb-12 serif">The Collection</h2>
+                <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+                    </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="page max-w-2xl mx-auto py-16 px-6 text-center">
+        <h2 class="text-4xl mb-6">Visit Our Atelier</h2>
+        <p class="mb-10 text-stone-600">123 Diamond Avenue, Paris, France</p>
+        <form class="space-y-4 text-left">
+            <input type="text" placeholder="Name" class="w-full p-4 border border-stone-300 outline-none">
+            <input type="email" placeholder="Email" class="w-full p-4 border border-stone-300 outline-none">
+            <textarea placeholder="Message" rows="5" class="w-full p-4 border border-stone-300 outline-none"></textarea>
+            <button class="w-full bg-stone-900 text-white py-4 uppercase tracking-widest">Send Inquiry</button>
+        </form>
+    </section>
+
+    <section id="checkout" class="page max-w-4xl mx-auto py-16 px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div class="bg-white p-8 shadow-sm border border-stone-200">
+                <h2 class="text-2xl mb-6">Payment Details</h2>
+                <form id="payment-form" class="space-y-4">
+                    <input type="text" placeholder="Cardholder Name" required class="w-full p-3 border border-stone-200">
+                    <input type="text" id="card-num" placeholder="Card Number (16 digits)" required class="w-full p-3 border border-stone-200">
+                    <div class="grid grid-cols-2 gap-4">
+                        <input type="text" placeholder="MM/YY" required class="w-full p-3 border border-stone-200">
+                        <input type="text" placeholder="CVV" required class="w-full p-3 border border-stone-200">
+                    </div>
+                    <button type="submit" class="w-full bg-amber-700 text-white py-4 uppercase tracking-widest font-bold hover:bg-amber-800 transition">
+                        Complete Purchase
+                    </button>
+                </form>
+            </div>
+            <div class="bg-stone-100 p-8">
+                <h2 class="text-2xl mb-6">Order Summary</h2>
+                <div id="checkout-items" class="space-y-4 mb-6"></div>
+                <div class="border-t border-stone-300 pt-4 flex justify-between font-bold text-xl">
+                    <span>Total</span>
+                    <span id="checkout-total">$0</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="payment-status" class="fixed inset-0 bg-stone-900/90 z-[60] hidden flex items-center justify-center text-center text-white">
+        <div id="status-content">
+            <div class="animate-spin rounded-full h-16 w-16 border-t-4 border-amber-500 mx-auto mb-4"></div>
+            <p class="text-xl tracking-widest">Processing Secure Payment...</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
